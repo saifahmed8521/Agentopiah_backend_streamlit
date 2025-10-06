@@ -1,0 +1,12 @@
+class Agent(Base):
+    __tablename__ = "ai_agents"
+    agent_id = Column(Integer, primary_key=True, index=True)
+    seller_id = Column(Integer, nullable=False, index=True)
+    title = Column(String(150), nullable=False)
+    description = Column(Text, nullable=True)
+    category = Column(String(50), nullable=True)
+    price = Column(Numeric(10,2), nullable=False, default=0.00)
+    currency = Column(String(10), nullable=True)
+    download_link = Column(String(255), nullable=True)
+    thumbnail_url = Column(String(255), nullable=True)
+    created_at = Column(TIMESTAMP, server_default=func.now())
